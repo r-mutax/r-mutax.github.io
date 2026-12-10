@@ -1,0 +1,13 @@
+---
+import PostList from '../components/PostList.astro';
+import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getSortedPosts } from '../utils/blog';
+
+const posts = await getSortedPosts();
+---
+
+<BaseLayout title={SITE_TITLE} description={SITE_DESCRIPTION}>
+	<h1 class="sr-only">{SITE_TITLE}</h1>
+	<PostList posts={posts} />
+</BaseLayout>

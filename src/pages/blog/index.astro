@@ -1,0 +1,20 @@
+---
+import PostList from '../../components/PostList.astro';
+import { SITE_DESCRIPTION, SITE_TITLE } from '../../consts';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getSortedPosts } from '../../utils/blog';
+
+const posts = await getSortedPosts();
+---
+
+<BaseLayout title={`記事一覧 | ${SITE_TITLE}`} description={SITE_DESCRIPTION}>
+	<h1 class="page-heading">記事一覧</h1>
+	<PostList posts={posts} />
+</BaseLayout>
+
+<style>
+	.page-heading {
+		margin: 0 0 1.25rem 0;
+		font-size: 1.6rem;
+	}
+</style>

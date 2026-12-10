@@ -1,0 +1,61 @@
+---
+import PostList from '../../../components/PostList.astro';
+import { SITE_TITLE } from '../../../consts';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import {
+	type BlogEntry,
+	getMonthlyArchives,
+	getPostYearMonth,
+	getSortedPosts,
+} from '../../../utils/blog';
+
+export async function getStaticPaths() {
+	const posts = await getSortedPosts();
+	const archives = getMonthlyArchives(posts);
+
+	return archives.map((archive) => ({
+		params: { year: archive.year, month: archive.month },
+		props: {
+			label: archive.label,
+			posts: posts.filter((post) => {
+				const ym = getPostYearMonth(post.data.pubDate);
+				return ym.year === archive.year && ym.month === archive.month;
+			}),
+		},
+	}));
+}
+
+interface Props {
+	label: string;
+	posts: BlogEntry[];
+}
+
+const { label, posts } = Astro.props;
+---
+
+<BaseLayout title={`${label} | ${SITE_TITLE}`} description={`${label}の記事一覧`}>
+	<header class="archive-header">
+		<h1>{label}</h1>
+		<p>{posts.length}件の記事</p>
+	</header>
+	<PostList posts={posts} />
+</BaseLayout>
+
+<style>
+	.archive-header {
+		margin-bottom: 1.25rem;
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 1rem;
+	}
+	.archive-header h1 {
+		margin: 0;
+		font-size: 1.6rem;
+	}
+	.archive-header p {
+		margin: 0;
+		font-size: 0.9rem;
+		color: rgb(var(--gray));
+	}
+</style>
